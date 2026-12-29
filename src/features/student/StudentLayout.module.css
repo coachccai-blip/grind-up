@@ -22,7 +22,7 @@
 
 .destinations {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: var(--space-1);
 }
 
@@ -34,7 +34,7 @@
   justify-content: flex-start;
   gap: 2px;
   min-height: 56px;
-  padding: 6px var(--space-1) var(--space-1);
+  padding: 6px 0 var(--space-1);
   border-radius: var(--radius-control);
   color: var(--color-text-secondary);
   font-size: 0.75rem;

@@ -7,10 +7,11 @@ import { Emoji } from '../../ui/Emoji'
 import { CelebrationDialog } from './CelebrationDialog'
 import styles from './StudentLayout.module.css'
 
-/** Les quatre destinations de l'élève (section 8 : navigation élève). */
+/** Les quatre destinations du brief (section 8 : navigation élève), et les dictées. */
 const DESTINATIONS = [
   { to: '/', emoji: '🏠', label: 'Tableau de bord', end: true },
   { to: '/quetes', emoji: '🎯', label: 'Mes quêtes', end: false },
+  { to: '/dictees', emoji: '🎧', label: 'Dictées', end: false },
   { to: '/leaderboard', emoji: '🏆', label: 'Leaderboard', end: false },
   { to: '/profil', emoji: '👤', label: 'Profil', end: false },
 ]

@@ -69,7 +69,7 @@ test.describe('progression de l’élève', () => {
     await expect(bar).toHaveAttribute('max', '200')
     await expect(student.getByText('1\u00A0jour', { exact: true })).toBeVisible()
     await expect(student.getByText('Record\u00A0: 1\u00A0jour')).toBeVisible()
-    await expect(student.getByText('quête validée', { exact: true })).toBeVisible()
+    await expect(student.getByText('accomplie', { exact: true })).toBeVisible()
     const rewards = student.locator('section, article').filter({ hasText: 'Dernières récompenses' })
     await expect(rewards.getByText(title, { exact: true })).toBeVisible()
     await expect(rewards.getByText(`Bonus sans faute\u00A0: ${title}`)).toBeVisible()
@@ -83,7 +83,7 @@ test.describe('progression de l’élève', () => {
     await expect(badges.getByRole('listitem').filter({ hasText: 'Matheux' })).toContainText(
       'Valide 10 quêtes de maths. Tu en es à 1 sur 10.',
     )
-    await expect(badges.getByRole('listitem')).toHaveCount(9)
+    await expect(badges.getByRole('listitem')).toHaveCount(12)
     const history = student.locator('section').filter({ hasText: 'Historique d’XP' })
     await expect(history.getByText('+100\u00A0XP')).toBeVisible()
     await expect(history.getByText('+10\u00A0XP')).toBeVisible()

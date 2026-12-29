@@ -15,6 +15,7 @@ import type {
 } from '../../shared/schemas/progress.js'
 import { mondayOf, parisDay } from '../../shared/time.js'
 import type { SqlReader, SqlRow, SqlWriter } from '../db/sqlite.js'
+import { dictationLine } from '../dictations/labels.js'
 import { weeklyPodiumRank } from '../leaderboard/service.js'
 import type { AssignmentRow, QuestRow } from '../quests/store.js'
 import { totalsOf } from './totals.js'
@@ -40,6 +41,8 @@ interface EntryRow extends SqlRow {
 }
 
 function entryLabel(row: EntryRow): string {
+  const dictation = dictationLine(row.detail)
+  if (dictation && row.reason !== 'manual') return dictation.label
   const quest = row.quest_title ?? 'Quête supprimée'
   switch (row.reason) {
     case 'quest':
@@ -117,7 +120,14 @@ export function streakOf(tx: SqlReader, userId: string, now: Date): Streak {
     [userId],
   )
   const today = parisDay(now)
-  const validationDays: string[] = []
+  // Terminer une dictée fait vivre la série, même pour s'entraîner ; n'en faire aucune
+  // ne la casse pas, car personne ne l'a demandée.
+  const validationDays = tx
+    .all<{ finished_at: string }>(
+      'SELECT finished_at FROM dictation_runs WHERE user_id = ? AND finished_at IS NOT NULL',
+      [userId],
+    )
+    .map((run) => dayOf(run.finished_at))
   const openPeriods: { from: string; to: string }[] = []
 
   for (const row of rows) {
@@ -182,7 +192,21 @@ export function badgeStatsOf(tx: SqlReader, userId: string, now: Date): BadgeSta
     // Le Podium est attribué par le leaderboard, à la fin d'une semaine : ici, on sait
     // seulement s'il a déjà été obtenu.
     podiumWeeks: earnedCodes(tx, userId).has('podium') ? 1 : 0,
+    ...dictationStatsOf(tx, userId),
   }
+}
+
+/** Dictées terminées et étoiles gagnées : la meilleure réalisation de chacune. */
+function dictationStatsOf(
+  tx: SqlReader,
+  userId: string,
+): Pick<BadgeStats, 'dictations' | 'dictationStars'> {
+  const rows = tx.all<{ stars: number }>(
+    `SELECT MAX(stars) AS stars FROM dictation_runs
+     WHERE user_id = ? AND finished_at IS NOT NULL GROUP BY dictation_id`,
+    [userId],
+  )
+  return { dictations: rows.length, dictationStars: rows.reduce((sum, row) => sum + row.stars, 0) }
 }
 
 function earnedCodes(tx: SqlReader, userId: string): Map<string, string> {

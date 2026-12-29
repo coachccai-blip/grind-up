@@ -1,0 +1,133 @@
+.rank {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  background: var(--color-maths);
+}
+
+.rankEmoji {
+  font-size: 3rem;
+  line-height: 1;
+}
+
+.rankText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.bar {
+  height: 10px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--color-card);
+}
+
+.bar > div {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-accent);
+}
+
+.path {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* Un trait relie chaque étape à la suivante ; il se colore quand l'étape est franchie. */
+.stage {
+  position: relative;
+}
+
+.stage:not(:last-child)::after {
+  position: absolute;
+  bottom: calc(-1 * var(--space-4));
+  left: 48px;
+  width: 6px;
+  height: var(--space-4);
+  background: var(--color-divider);
+  content: '';
+}
+
+.done:not(:last-child)::after {
+  background: var(--color-ocean-to);
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border-radius: var(--radius-card);
+  background: var(--color-card);
+  box-shadow: var(--shadow-card);
+  color: var(--color-text);
+  font-weight: 400;
+  text-decoration: none;
+}
+
+.next {
+  box-shadow: 0 0 0 3px var(--color-accent);
+}
+
+.medal {
+  display: grid;
+  flex: none;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: var(--color-page);
+  font-size: 2rem;
+  place-items: center;
+}
+
+.done .medal {
+  background: var(--color-success);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.title {
+  font-size: 1.0625rem;
+  font-weight: 800;
+}
+
+.teaser {
+  color: var(--color-text-secondary);
+  font-size: 0.9375rem;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.words {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.words ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.words li {
+  padding: 2px var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--color-urgent);
+  font-weight: 700;
+}

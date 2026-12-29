@@ -7,11 +7,12 @@ import { classes } from '../../ui/classes'
 import { Emoji } from '../../ui/Emoji'
 import styles from './AdminLayout.module.css'
 
-/** Les six écrans de l'admin (section 8 : navigation admin). */
+/** Les six écrans du brief (section 8 : navigation admin), et les dictées. */
 const DESTINATIONS = [
   { to: '/admin', emoji: '📊', label: 'Vue d’ensemble', end: true },
   { to: '/admin/eleves', emoji: '🎒', label: 'Élèves', end: false },
   { to: '/admin/quetes', emoji: '🎯', label: 'Quêtes', end: false },
+  { to: '/admin/dictees', emoji: '🎧', label: 'Dictées', end: false },
   { to: '/admin/validations', emoji: '✅', label: 'Validations', end: false },
   { to: '/admin/bots', emoji: '🤖', label: 'Bots', end: false },
   { to: '/admin/parametres', emoji: '⚙️', label: 'Paramètres', end: false },

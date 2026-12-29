@@ -23,9 +23,7 @@ function adminRoutes(app: ReturnType<typeof createTestApp>['app']) {
 function studentRoutes(app: ReturnType<typeof createTestApp>['app']) {
   const routes = app.routes
     .filter(
-      (route) =>
-        route.method !== 'ALL' &&
-        (route.path.startsWith('/api/quests') || route.path.startsWith('/api/progress')),
+      (route) => route.method !== 'ALL' && /^\/api\/(quests|progress|dictations)/.test(route.path),
     )
     .map((route) => ({
       method: route.method,

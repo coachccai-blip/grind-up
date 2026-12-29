@@ -12,6 +12,7 @@ import {
 } from '../../shared/rules/quests.js'
 import { BONUS_LABELS, type BonusKind } from '../../shared/rules/rewards.js'
 import { listStudents } from '../auth/users.js'
+import { dictationLine } from '../dictations/labels.js'
 import type { SqlReader, SqlRow } from '../db/sqlite.js'
 import { streakOf } from '../progress/service.js'
 import { totalsByUser } from '../progress/totals.js'
@@ -215,6 +216,8 @@ const REASON_LABELS: Record<JournalExportRow['reason'], string> = {
 
 /** Ce qui précise une ligne du journal : le bonus, le retard, l'annulation, le motif saisi. */
 function journalDetail(row: JournalExportRow): string {
+  const dictation = dictationLine(row.detail)
+  if (dictation && row.reason !== 'manual') return dictation.stars ? 'Étoiles de dictée' : 'Dictée'
   switch (row.reason) {
     case 'quest':
       if (row.detail === 'cancelled') return 'Validation annulée'
@@ -259,7 +262,7 @@ function exportXpJournal(tx: SqlReader): CsvTable {
       row.amount,
       REASON_LABELS[row.reason],
       journalDetail(row),
-      row.quest_title ?? '',
+      row.quest_title ?? (row.reason === 'manual' ? '' : (dictationLine(row.detail)?.title ?? '')),
       row.mission_delta,
     ]),
   }

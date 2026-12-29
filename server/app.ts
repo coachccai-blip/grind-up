@@ -13,6 +13,7 @@ import { adminQuestRoutes, adminValidationRoutes } from './routes/admin-quests.j
 import { adminSettingsRoutes } from './routes/admin-settings.js'
 import { adminStudentRoutes } from './routes/admin-students.js'
 import { authRoutes } from './routes/auth.js'
+import { adminDictationRoutes, studentDictationRoutes } from './routes/dictations.js'
 import { healthRoutes } from './routes/health.js'
 import { leaderboardRoutes } from './routes/leaderboard.js'
 import { studentProgressRoutes } from './routes/student-progress.js'
@@ -45,7 +46,7 @@ function setApiHeaders(c: Context<AppEnv>): void {
  * Toutes les routes de l'API, servies sous /api/.
  *
  * Les droits tiennent à l'endroit où une route est montée : tout ce qui est
- * sous /admin exige un admin, tout ce qui est sous /quests ou /progress exige un
+ * sous /admin exige un admin, tout ce qui est sous /quests, /progress ou /dictations exige un
  * élève, y compris les routes ajoutées plus tard.
  */
 export function createApp(dependencies: AppDependencies) {
@@ -79,6 +80,7 @@ export function createApp(dependencies: AppDependencies) {
   admin.route('/students', adminStudentRoutes)
   admin.route('/quests', adminQuestRoutes)
   admin.route('/library', adminLibraryRoutes)
+  admin.route('/dictations', adminDictationRoutes)
   admin.route('/bots', adminBotRoutes)
   admin.route('/settings', adminSettingsRoutes)
   admin.route('/export', adminExportRoutes)
@@ -95,6 +97,11 @@ export function createApp(dependencies: AppDependencies) {
   progress.use('*', requireRole('student'))
   progress.route('/', studentProgressRoutes)
   app.route('/progress', progress)
+
+  const dictations = new Hono<AppEnv>()
+  dictations.use('*', requireRole('student'))
+  dictations.route('/', studentDictationRoutes)
+  app.route('/dictations', dictations)
 
   app.notFound((c) => c.json(notFound().toBody(), 404))
 
