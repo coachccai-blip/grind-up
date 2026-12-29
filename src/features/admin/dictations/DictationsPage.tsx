@@ -1,3 +1,4 @@
+import { byChapter } from '../../../../shared/rules/dictations'
 import { errorMessage } from '../../../lib/api'
 import { ButtonLink } from '../../../ui/Button'
 import { Card } from '../../../ui/Card'
@@ -15,41 +16,48 @@ export function AdminDictationsPage() {
     <>
       <h1>Dictées</h1>
       <p>
-        Dix dictées lues à voix haute, de la plus accessible au brevet blanc. Lancez-en une devant
-        la classe, puis affichez la correction. Vos élèves les retrouvent toutes dans leur espace, à
-        refaire autant de fois qu’ils le veulent&nbsp;: vous n’avez rien à assigner.
+        Vingt dictées lues à voix haute&nbsp;: un parcours de difficulté croissante, puis dix
+        brevets blancs. Lancez-en une devant la classe, puis affichez la correction. Vos élèves les
+        retrouvent toutes dans leur espace, à refaire autant de fois qu’ils le veulent&nbsp;: vous
+        n’avez rien à assigner.
       </p>
       {query.isPending && <p>Chargement des dictées…</p>}
       {query.isError && <Notice tone="error">{errorMessage(query.error)}</Notice>}
-      {query.data && (
-        <ol className={styles.list}>
-          {query.data.dictations.map((dictation) => (
-            <Card as="li" key={dictation.id} className={styles.row}>
-              <Emoji symbol={dictation.emoji} className={styles.emoji} />
-              <div className={styles.about}>
-                <h2>
-                  {dictation.number}. {dictation.title}
-                </h2>
-                <p>{dictation.teaser}</p>
-                <div className={styles.tags}>
-                  <Chip>{difficultyLabel(dictation.difficulty)}</Chip>
-                  <Chip>{dictation.wordCount} mots</Chip>
-                  <Chip>{formatXp(dictation.rewardXp)}</Chip>
-                  <Chip tone={dictation.completedBy > 0 ? 'success' : 'neutral'}>
-                    Terminée par {dictation.completedBy} sur {query.data.studentCount}
-                  </Chip>
-                </div>
-              </div>
-              <ButtonLink
-                to={`/admin/dictees/${dictation.id}`}
-                aria-label={`Ouvrir la dictée\u00A0: ${dictation.title}`}
-              >
-                Ouvrir
-              </ButtonLink>
-            </Card>
-          ))}
-        </ol>
-      )}
+      {query.data &&
+        byChapter(query.data.dictations).map((chapter) => (
+          <section key={chapter.first} className={styles.list} aria-label={chapter.title}>
+            <h2>
+              <Emoji symbol={chapter.emoji} /> {chapter.title}
+            </h2>
+            <ol className={styles.list}>
+              {chapter.dictations.map((dictation) => (
+                <Card as="li" key={dictation.id} className={styles.row}>
+                  <Emoji symbol={dictation.emoji} className={styles.emoji} />
+                  <div className={styles.about}>
+                    <h3>
+                      {dictation.number}. {dictation.title}
+                    </h3>
+                    <p>{dictation.teaser}</p>
+                    <div className={styles.tags}>
+                      <Chip>{difficultyLabel(dictation.difficulty)}</Chip>
+                      <Chip>{dictation.wordCount} mots</Chip>
+                      <Chip>{formatXp(dictation.rewardXp)}</Chip>
+                      <Chip tone={dictation.completedBy > 0 ? 'success' : 'neutral'}>
+                        Terminée par {dictation.completedBy} sur {query.data.studentCount}
+                      </Chip>
+                    </div>
+                  </div>
+                  <ButtonLink
+                    to={`/admin/dictees/${dictation.id}`}
+                    aria-label={`Ouvrir la dictée\u00A0: ${dictation.title}`}
+                  >
+                    Ouvrir
+                  </ButtonLink>
+                </Card>
+              ))}
+            </ol>
+          </section>
+        ))}
     </>
   )
 }

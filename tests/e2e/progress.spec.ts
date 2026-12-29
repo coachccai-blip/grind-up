@@ -83,7 +83,7 @@ test.describe('progression de l’élève', () => {
     await expect(badges.getByRole('listitem').filter({ hasText: 'Matheux' })).toContainText(
       'Valide 10 quêtes de maths. Tu en es à 1 sur 10.',
     )
-    await expect(badges.getByRole('listitem')).toHaveCount(12)
+    await expect(badges.getByRole('listitem')).toHaveCount(13)
     const history = student.locator('section').filter({ hasText: 'Historique d’XP' })
     await expect(history.getByText('+100\u00A0XP')).toBeVisible()
     await expect(history.getByText('+10\u00A0XP')).toBeVisible()

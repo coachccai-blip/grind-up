@@ -7,6 +7,7 @@ import { DICTATIONS } from '../../server/dictations/index.js'
 import { recordings, spokenSegment } from '../../server/dictations/speech.js'
 import {
   bareWord,
+  byChapter,
   correctionTokens,
   DICTATIONS_COUNT,
   MAX_STARS,
@@ -42,19 +43,22 @@ describe('règles des dictées', () => {
     expect(rankFor(0).current.label).toBe('Plume en herbe')
     expect(rankFor(4).next).toMatchObject({ stars: 5 })
     expect(rankFor(DICTATIONS_COUNT * MAX_STARS)).toMatchObject({
-      current: { label: 'Légende du brevet' },
+      current: { label: 'Plume immortelle' },
       next: null,
     })
   })
 })
 
 describe('contenu des dictées', () => {
-  it('compte dix dictées, de plus en plus difficiles', () => {
+  it('compte vingt dictées : un parcours de plus en plus difficile, puis dix brevets blancs', () => {
     expect(DICTATIONS).toHaveLength(DICTATIONS_COUNT)
     expect(new Set(DICTATIONS.map(({ id }) => id)).size).toBe(DICTATIONS_COUNT)
     const order = ['easy', 'medium', 'hard', 'epic']
     const levels = DICTATIONS.map(({ difficulty }) => order.indexOf(difficulty))
     expect(levels).toEqual([...levels].sort())
+    expect(byChapter(DICTATIONS).map(({ dictations }) => dictations.length)).toEqual([10, 10])
+    const bosses = byChapter(DICTATIONS)[1]!.dictations
+    for (const { text } of bosses) expect(text.length).toBeGreaterThan(590)
   })
 
   it.each(DICTATIONS.map((dictation) => [dictation.id, dictation] as const))(
@@ -95,6 +99,9 @@ describe('voix des dictées', () => {
     expect(spokenSegment('Au loin,')).toBe('Au loin, virgule.')
     expect(spokenSegment('«\u00A0Tu es nouveau\u00A0?\u00A0»')).toBe(
       'ouvrez les guillemets, Tu es nouveau, point d’interrogation, fermez les guillemets.',
+    )
+    expect(spokenSegment('«\u00A0Circulez\u00A0!\u00A0»')).toBe(
+      'ouvrez les guillemets, Circulez, point d’exclamation, fermez les guillemets.',
     )
     expect(spokenSegment('l’école étaient clos\u00A0;')).toBe(
       'l’école étaient clos, point virgule.',

@@ -143,6 +143,7 @@ describe('badges', () => {
     flawlessBonuses: 0,
     podiumWeeks: 0,
     dictations: 0,
+    dictationBosses: 0,
     dictationStars: 0,
   }
 
@@ -160,6 +161,7 @@ describe('badges', () => {
       '🎧 Fine oreille',
       '🌟 Constellation',
       '🪶 Plume d’or',
+      '🐉 Tombeur de boss',
     ])
   })
 
@@ -185,6 +187,7 @@ describe('badges', () => {
       ['dictation_first', { dictations: 0 }, { dictations: 1 }],
       ['dictation_stars', { dictationStars: 19 }, { dictationStars: 20 }],
       ['dictation_all', { dictations: 9 }, { dictations: 10 }],
+      ['dictation_boss', { dictationBosses: 9 }, { dictationBosses: 10 }],
     ]
     for (const [code, before, after] of cases) {
       expect(earnedBadges({ ...none, ...before }), code).not.toContain(code)

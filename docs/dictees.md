@@ -1,6 +1,6 @@
 # Les dictées
 
-Dix dictées originales, du niveau 3e au brevet blanc. L'élève les trouve toutes dans l'écran
+Vingt dictées originales : un parcours de dix, du niveau 3e au brevet blanc, puis dix brevets blancs. L'élève les trouve toutes dans l'écran
 _Dictées_ ; l'admin les lance en classe depuis le même écran de son espace.
 
 ## Modifier ou ajouter une dictée
@@ -14,12 +14,12 @@ ne reçoit un texte qu'au moment de se corriger.
 - `given` : les mots écrits au tableau.
 - `id` : il figure dans les adresses et dans les résultats enregistrés. Il ne change plus.
 
-Le parcours compte dix dictées (`DICTATIONS_COUNT`, badge « Plume d'or ») : en ajouter une demande
-d'ajuster ces deux nombres et les étoiles du dernier rang.
+En ajouter une demande d'ajuster `DICTATIONS_COUNT` et les étoiles du dernier rang, dans
+`shared/rules/dictations.ts`. Les dictées à partir du numéro 11 vont dans « L'arène des boss ».
 
 ## Refaire les audios
 
-Les audios sont des MP3 enregistrés dans le dépôt (`public/dictees/`, environ 7 Mo). Aucun service
+Les audios sont des MP3 enregistrés dans le dépôt (`public/dictees/`, environ 16 Mo). Aucun service
 extérieur n'est appelé quand un élève écoute. Un test échoue si un texte a changé sans son audio.
 
 Il faut `ffmpeg`, puis :
@@ -34,8 +34,10 @@ Télécharger et décompresser, depuis les versions publiées sur GitHub par `k2
 
 ```bash
 PYTHON=voix/bin/python VOIX=<dossier>/fr_FR-siwis-medium.onnx \
-  ECOUTE=<dossier>/sherpa-onnx-whisper-small node scripts/dictees-audio.mjs
+  ECOUTE=<dossier>/sherpa-onnx-whisper-small node scripts/dictees-audio.mjs [id…]
 ```
+
+Sans identifiant, tout est refait.
 
 Avec `ECOUTE`, chaque groupe est enregistré jusqu'à huit fois ; la transcription automatique
 choisit la prise la plus nette et signale celles à réécouter.

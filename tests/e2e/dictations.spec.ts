@@ -47,8 +47,11 @@ test('parcours complet d’une dictée : feuille, écoute, correction, étoiles,
   await openStudentScreen(page, 'Dictées')
   await expect(page.getByRole('heading', { level: 1, name: 'Dictées' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Plume en herbe' })).toBeVisible()
-  const stages = page.getByRole('list', { name: 'Parcours des dictées' }).getByRole('listitem')
+  const stages = page.getByRole('list', { name: 'Le parcours' }).getByRole('listitem')
   await expect(stages).toHaveCount(10)
+  await expect(
+    page.getByRole('list', { name: 'L’arène des boss' }).getByRole('listitem'),
+  ).toHaveCount(10)
   await expect(stages.first()).toContainText('Prochaine étape')
   await audit(page, 'Parcours')
   await stages.first().getByRole('link').click()

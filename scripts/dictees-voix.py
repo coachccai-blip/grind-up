@@ -19,7 +19,7 @@ GOOD_ENOUGH = 0.96
 TAKES = [(1, 0.667, 0.8), (1.05, 0.4, 0.6), (1, 0.333, 0.5), (1.12, 0.5, 0.6),
          (1, 0.667, 0.8), (1.05, 0.6, 0.8), (1.15, 0.333, 0.4), (0.95, 0.5, 0.6)]
 # La ponctuation dictée ne compte pas : la transcription l'écrit tantôt en mots, tantôt en signes.
-SPOKEN = re.compile(r"\b(point virgule|deux points|2 points|point d.interrogation|virgule|points?|poing|foin"
+SPOKEN = re.compile(r"\b(point virgule|deux points|2 points|point d.(?:interrogation|exclamation)|virgule|points?|poing|foin"
                     r"|(ouvre[zr]|ferme[zr]) les guillemets)\b", re.I)
 model, jobs, out = sys.argv[1:4]
 voice = listener = None

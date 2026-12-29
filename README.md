@@ -3,7 +3,7 @@
 Plateforme de quêtes gamifiée pour élèves : un accompagnant donne des quêtes, les élèves les
 réalisent, gagnent de l'XP, montent de niveau et se comparent sur un leaderboard.
 
-**État : version 1.2.0.** Les six étapes du brief sont livrées ; la version 1.1 y ajoute une
+**État : version 1.3.0.** Les six étapes du brief sont livrées ; la version 1.1 y ajoute une
 bibliothèque d'exercices de mathématiques de 3e, prêts à être donnés aux élèves. L'admin crée des
 quêtes dans cinq formats, ou reprend un exercice de la bibliothèque, les donne à ses élèves et
 valide les réalisations. Chaque quête validée crédite de l'XP : niveau, série, badges. Le
@@ -131,7 +131,8 @@ levée. Les illustrations sont des fichiers SVG servis par le site lui-même (`p
 
 ### Dictées
 
-Dix dictées lues à voix haute, de la plus accessible au brevet blanc. Rien n'est à assigner : tous
+Vingt dictées lues à voix haute : un parcours de dix, de la plus accessible au boss final, puis
+« L'arène des boss », dix brevets blancs. Rien n'est à assigner : tous
 les élèves les ont dans leur écran _Dictées_.
 
 - **En classe :** espace admin, _Dictées_, _Ouvrir_. L'écran suit la séance : consignes (« Prenez
@@ -140,7 +141,7 @@ les élèves les ont dans leur écran _Dictées_.
 - **En autonomie :** l'élève prépare sa feuille, écoute autant de fois qu'il le veut, écrit, se
   relit, puis touche dans le texte les mots qu'il a mal écrits.
 - **Le jeu :** XP à la première réussite (selon la difficulté), trois étoiles par dictée (3 fautes
-  au plus, 8 au plus, ou aller au bout), rangs, records, trois badges et un carnet des mots à revoir.
+  au plus, 8 au plus, ou aller au bout), rangs, records, quatre badges et un carnet des mots à revoir.
 - **Après une dictée en classe,** l'élève choisit _J'ai déjà écrit cette dictée en classe_ pour
   compter ses fautes. Vous voyez alors ses résultats et les mots les plus manqués.
 

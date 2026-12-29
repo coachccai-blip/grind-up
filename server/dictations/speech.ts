@@ -9,6 +9,7 @@ const SPOKEN: readonly (readonly [RegExp, string])[] = [
   [/«\s*/g, 'ouvrez les guillemets, '],
   [/\s*»/g, ', fermez les guillemets, '],
   [/\s*\?/g, ', point d’interrogation, '],
+  [/\s*!/g, ', point d’exclamation, '],
   [/\s*;/g, ', point virgule, '],
   [/\s*:/g, ', deux points, '],
   [/\./g, ', point, '],

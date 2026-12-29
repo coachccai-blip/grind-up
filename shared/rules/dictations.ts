@@ -54,6 +54,8 @@ export const DICTATION_RANKS: readonly DictationRank[] = [
   { stars: 12, label: 'Fine plume', emoji: '✒️' },
   { stars: 20, label: 'Plume de maître', emoji: '📜' },
   { stars: 30, label: 'Légende du brevet', emoji: '🏆' },
+  { stars: 45, label: 'Dompteur de boss', emoji: '🐉' },
+  { stars: 60, label: 'Plume immortelle', emoji: '👑' },
 ]
 
 export function rankFor(stars: number): { current: DictationRank; next: DictationRank | null } {
@@ -75,8 +77,35 @@ export const INSTRUCTIONS_AUDIO = {
   student: `${AUDIO_ROOT}/consignes-eleve.mp3`,
 } as const
 
-/** Nombre de dictées du parcours ; un test le compare au contenu du serveur. */
-export const DICTATIONS_COUNT = 10
+/** Nombre de dictées ; un test le compare au contenu du serveur. */
+export const DICTATIONS_COUNT = 20
+
+/** Les deux ensembles de dictées, dans l'ordre : le premier numéro de chacun. */
+export const DICTATION_CHAPTERS = [
+  {
+    first: 1,
+    title: 'Le parcours',
+    emoji: '🗺️',
+    hint: 'Dix étapes, de la plus accessible au boss final.',
+  },
+  {
+    first: 11,
+    title: 'L’arène des boss',
+    emoji: '🐉',
+    hint: 'Dix brevets blancs, tous au niveau de l’épreuve. Dans l’ordre que tu veux.',
+  },
+] as const
+
+/** Range les dictées par ensemble ; un ensemble vide n'apparaît pas. */
+export function byChapter<Item extends { number: number }>(dictations: readonly Item[]) {
+  return DICTATION_CHAPTERS.map((chapter, index) => ({
+    ...chapter,
+    dictations: dictations.filter(
+      ({ number }) =>
+        number >= chapter.first && number < (DICTATION_CHAPTERS[index + 1]?.first ?? Infinity),
+    ),
+  })).filter((chapter) => chapter.dictations.length > 0)
+}
 
 export interface CorrectionToken extends TextToken {
   /** Vrai si le mot fait partie d'un piège expliqué sous le texte. */

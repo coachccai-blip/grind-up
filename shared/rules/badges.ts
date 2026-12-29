@@ -18,7 +18,9 @@ export interface BadgeStats {
   podiumWeeks: number
   /** Dictées différentes terminées. */
   dictations: number
-  /** Étoiles gagnées en dictée, 30 au plus. */
+  /** Brevets blancs terminés : les dictées épiques. */
+  dictationBosses: number
+  /** Étoiles gagnées en dictée, trois au plus par dictée. */
   dictationStars: number
 }
 
@@ -119,8 +121,15 @@ export const BADGES: readonly Badge[] = [
     code: 'dictation_all',
     label: 'Plume d’or',
     emoji: '🪶',
-    condition: 'Termine les 10 dictées du parcours.',
+    condition: 'Termine 10 dictées différentes.',
     progress: (stats) => ({ done: stats.dictations, goal: 10 }),
+  },
+  {
+    code: 'dictation_boss',
+    label: 'Tombeur de boss',
+    emoji: '🐉',
+    condition: 'Termine 10 brevets blancs en dictée.',
+    progress: (stats) => ({ done: stats.dictationBosses, goal: 10 }),
   },
 ]
 

@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import { MAX_STARS, rankFor } from '../../../shared/rules/dictations'
+import { byChapter, MAX_STARS, rankFor } from '../../../shared/rules/dictations'
 import type { StudentDictationSummary } from '../../../shared/schemas/dictations'
 import { errorMessage } from '../../lib/api'
 import { Card } from '../../ui/Card'
@@ -12,7 +12,7 @@ import { useDictations } from './dictations-api'
 import { Stars } from './Stars'
 import styles from './DictationsPage.module.css'
 
-/** Le parcours des dictées : dix étapes, des étoiles, un rang, et le carnet des mots à revoir. */
+/** Le parcours des dictées : dix étapes puis l'arène des boss, des étoiles, un rang, et le carnet des mots à revoir. */
 export function DictationsPage() {
   const query = useDictations()
   if (query.isPending) return <p>Chargement des dictées…</p>
@@ -51,11 +51,23 @@ export function DictationsPage() {
         record.
       </p>
 
-      <ol className={styles.path} aria-label="Parcours des dictées">
-        {dictations.map((dictation) => (
-          <Stage key={dictation.id} dictation={dictation} isNext={dictation.id === upcoming?.id} />
-        ))}
-      </ol>
+      {byChapter(dictations).map((chapter) => (
+        <section key={chapter.first} className={styles.chapter} aria-label={chapter.title}>
+          <h2>
+            <Emoji symbol={chapter.emoji} /> {chapter.title}
+          </h2>
+          <p>{chapter.hint}</p>
+          <ol className={styles.path} start={chapter.first} aria-label={chapter.title}>
+            {chapter.dictations.map((dictation) => (
+              <Stage
+                key={dictation.id}
+                dictation={dictation}
+                isNext={dictation.id === upcoming?.id}
+              />
+            ))}
+          </ol>
+        </section>
+      ))}
 
       {wordsToReview.length > 0 && (
         <Card className={styles.words}>

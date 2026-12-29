@@ -15,6 +15,7 @@ import type {
 } from '../../shared/schemas/progress.js'
 import { mondayOf, parisDay } from '../../shared/time.js'
 import type { SqlReader, SqlRow, SqlWriter } from '../db/sqlite.js'
+import { findDictation } from '../dictations/index.js'
 import { dictationLine } from '../dictations/labels.js'
 import { weeklyPodiumRank } from '../leaderboard/service.js'
 import type { AssignmentRow, QuestRow } from '../quests/store.js'
@@ -200,13 +201,17 @@ export function badgeStatsOf(tx: SqlReader, userId: string, now: Date): BadgeSta
 function dictationStatsOf(
   tx: SqlReader,
   userId: string,
-): Pick<BadgeStats, 'dictations' | 'dictationStars'> {
-  const rows = tx.all<{ stars: number }>(
-    `SELECT MAX(stars) AS stars FROM dictation_runs
+): Pick<BadgeStats, 'dictations' | 'dictationBosses' | 'dictationStars'> {
+  const rows = tx.all<{ id: string; stars: number }>(
+    `SELECT dictation_id AS id, MAX(stars) AS stars FROM dictation_runs
      WHERE user_id = ? AND finished_at IS NOT NULL GROUP BY dictation_id`,
     [userId],
   )
-  return { dictations: rows.length, dictationStars: rows.reduce((sum, row) => sum + row.stars, 0) }
+  return {
+    dictations: rows.length,
+    dictationBosses: rows.filter(({ id }) => findDictation(id)?.difficulty === 'epic').length,
+    dictationStars: rows.reduce((sum, row) => sum + row.stars, 0),
+  }
 }
 
 function earnedCodes(tx: SqlReader, userId: string): Map<string, string> {

@@ -140,10 +140,15 @@ describe('dictées de l’élève', () => {
     const { progress } = (await student.get<ProgressResponse>('/api/progress')).body
     const earned = progress.badges.filter((badge) => badge.earnedAt).map((badge) => badge.code)
     expect(earned).toEqual(
-      expect.arrayContaining(['dictation_first', 'dictation_stars', 'dictation_all']),
+      expect.arrayContaining([
+        'dictation_first',
+        'dictation_stars',
+        'dictation_all',
+        'dictation_boss',
+      ]),
     )
-    // 3 faciles, 4 moyennes, 2 difficiles, 1 épique, et 30 étoiles.
-    expect(progress.xp).toBe(3 * 50 + 4 * 100 + 2 * 200 + 400 + 300)
+    // 3 faciles, 4 moyennes, 2 difficiles, 11 épiques, et 60 étoiles.
+    expect(progress.xp).toBe(3 * 50 + 4 * 100 + 2 * 200 + 11 * 400 + 600)
   })
 
   it('sont fermées aux visiteurs et à l’admin', async () => {

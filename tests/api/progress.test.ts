@@ -86,7 +86,7 @@ describe('progression d’un élève', () => {
       recentRewards: [],
       celebration: null,
     })
-    expect(progress.badges).toHaveLength(12)
+    expect(progress.badges).toHaveLength(13)
     expect(earned(progress)).toEqual([])
   })
 
@@ -394,6 +394,7 @@ describe('badges', () => {
       dictation_first: 0,
       dictation_stars: 0,
       dictation_all: 0,
+      dictation_boss: 0,
     })
   })
 })
