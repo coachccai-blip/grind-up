@@ -3,7 +3,7 @@
 Plateforme de quêtes gamifiée pour élèves : un accompagnant donne des quêtes, les élèves les
 réalisent, gagnent de l'XP, montent de niveau et se comparent sur un leaderboard.
 
-**État : version 1.1.0.** Les six étapes du brief sont livrées ; la version 1.1 y ajoute une
+**État : version 1.2.0.** Les six étapes du brief sont livrées ; la version 1.1 y ajoute une
 bibliothèque d'exercices de mathématiques de 3e, prêts à être donnés aux élèves. L'admin crée des
 quêtes dans cinq formats, ou reprend un exercice de la bibliothèque, les donne à ses élèves et
 valide les réalisations. Chaque quête validée crédite de l'XP : niveau, série, badges. Le
@@ -128,6 +128,25 @@ Des illustrations accompagnent le cours et certains énoncés (un carré découp
 double produit, par exemple) ; elles ne montrent jamais une réponse attendue. Une situation de
 géométrie reste décrite entièrement par son énoncé, et l'exemple commence par un schéma à main
 levée. Les illustrations sont des fichiers SVG servis par le site lui-même (`public/figures/`).
+
+### Dictées
+
+Dix dictées lues à voix haute, de la plus accessible au brevet blanc. Rien n'est à assigner : tous
+les élèves les ont dans leur écran _Dictées_.
+
+- **En classe :** espace admin, _Dictées_, _Ouvrir_. L'écran suit la séance : consignes (« Prenez
+  une feuille de papier et un stylo »), première lecture, dictée par groupes de mots lus deux
+  fois, relecture, puis correction à projeter avec ses pièges expliqués.
+- **En autonomie :** l'élève prépare sa feuille, écoute autant de fois qu'il le veut, écrit, se
+  relit, puis touche dans le texte les mots qu'il a mal écrits.
+- **Le jeu :** XP à la première réussite (selon la difficulté), trois étoiles par dictée (3 fautes
+  au plus, 8 au plus, ou aller au bout), rangs, records, trois badges et un carnet des mots à revoir.
+- **Après une dictée en classe,** l'élève choisit _J'ai déjà écrit cette dictée en classe_ pour
+  compter ses fautes. Vous voyez alors ses résultats et les mots les plus manqués.
+
+Les fautes sont comptées par l'élève lui-même : c'est un outil d'entraînement, pas une note. Pour
+modifier un texte ou refaire un audio : [docs/dictees.md](docs/dictees.md). Voix de synthèse
+« siwis », corpus SIWIS, licence CC-BY 4.0.
 
 ### Rappel du cours, exemple et corrections dans vos propres quêtes
 

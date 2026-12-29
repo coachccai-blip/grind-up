@@ -142,9 +142,11 @@ describe('badges', () => {
     earlyBonuses: 0,
     flawlessBonuses: 0,
     podiumWeeks: 0,
+    dictations: 0,
+    dictationStars: 0,
   }
 
-  it('reprend le jeu de départ du brief, avec ses emojis', () => {
+  it('reprend le jeu de départ du brief, puis les badges des dictées', () => {
     expect(BADGES.map((badge) => `${badge.emoji} ${badge.label}`)).toEqual([
       '👣 Premier pas',
       '📅 Régulier',
@@ -155,6 +157,9 @@ describe('badges', () => {
       '⏰ En avance',
       '💯 Sans faute',
       '👑 Podium',
+      '🎧 Fine oreille',
+      '🌟 Constellation',
+      '🪶 Plume d’or',
     ])
   })
 
@@ -177,6 +182,9 @@ describe('badges', () => {
       ['early', { earlyBonuses: 4 }, { earlyBonuses: 5 }],
       ['flawless', { flawlessBonuses: 4 }, { flawlessBonuses: 5 }],
       ['podium', { podiumWeeks: 0 }, { podiumWeeks: 1 }],
+      ['dictation_first', { dictations: 0 }, { dictations: 1 }],
+      ['dictation_stars', { dictationStars: 19 }, { dictationStars: 20 }],
+      ['dictation_all', { dictations: 9 }, { dictations: 10 }],
     ]
     for (const [code, before, after] of cases) {
       expect(earnedBadges({ ...none, ...before }), code).not.toContain(code)

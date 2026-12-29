@@ -1,7 +1,7 @@
 import type { QuestCategory } from './quests.js'
 
 /**
- * Badges (sections 4 et 8 du brief). Ils sont attribués automatiquement ; un
+ * Badges (sections 4 et 8 du brief), complétés par ceux des dictées. Ils sont attribués automatiquement ; un
  * badge ne s'obtient qu'une fois et n'est jamais retiré.
  */
 export interface BadgeStats {
@@ -16,6 +16,10 @@ export interface BadgeStats {
   flawlessBonuses: number
   /** Semaines terminées dans les trois premiers du leaderboard. */
   podiumWeeks: number
+  /** Dictées différentes terminées. */
+  dictations: number
+  /** Étoiles gagnées en dictée, 30 au plus. */
+  dictationStars: number
 }
 
 export interface Badge {
@@ -96,6 +100,27 @@ export const BADGES: readonly Badge[] = [
     emoji: '👑',
     condition: 'Termine une semaine dans les 3 premiers du leaderboard.',
     progress: (stats) => ({ done: stats.podiumWeeks, goal: 1 }),
+  },
+  {
+    code: 'dictation_first',
+    label: 'Fine oreille',
+    emoji: '🎧',
+    condition: 'Termine ta première dictée.',
+    progress: (stats) => ({ done: stats.dictations, goal: 1 }),
+  },
+  {
+    code: 'dictation_stars',
+    label: 'Constellation',
+    emoji: '🌟',
+    condition: 'Gagne 20 étoiles en dictée.',
+    progress: (stats) => ({ done: stats.dictationStars, goal: 20 }),
+  },
+  {
+    code: 'dictation_all',
+    label: 'Plume d’or',
+    emoji: '🪶',
+    condition: 'Termine les 10 dictées du parcours.',
+    progress: (stats) => ({ done: stats.dictations, goal: 10 }),
   },
 ]
 

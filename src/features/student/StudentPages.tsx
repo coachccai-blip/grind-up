@@ -5,6 +5,7 @@ import { Avatar } from '../../ui/Avatar'
 import { Card } from '../../ui/Card'
 import { Emoji } from '../../ui/Emoji'
 import { EmptyState } from '../../ui/EmptyState'
+import { DictationTeaser } from '../dictations/DictationTeaser'
 import { Leaderboard } from '../leaderboard/Leaderboard'
 import { useLeaderboard } from '../leaderboard/leaderboard-api'
 import { Notice } from '../../ui/Notice'
@@ -83,9 +84,7 @@ export function DashboardPage() {
                 <span>Missions</span>
               </h2>
               <p className={styles.figure}>{stats.missions}</p>
-              <p className={styles.caption}>
-                {stats.missions > 1 ? 'quêtes validées' : 'quête validée'}
-              </p>
+              <p className={styles.caption}>{stats.missions > 1 ? 'accomplies' : 'accomplie'}</p>
             </Card>
             <Card className={styles.tile}>
               <h2 className={styles.tileTitle}>
@@ -133,6 +132,8 @@ export function DashboardPage() {
           )}
         </section>
       )}
+
+      <DictationTeaser />
 
       {stats && stats.recentRewards.length > 0 && (
         <Card>

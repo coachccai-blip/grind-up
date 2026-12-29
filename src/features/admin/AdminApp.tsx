@@ -4,6 +4,8 @@ import { AdminLayout } from './AdminLayout'
 import { OverviewPage } from './AdminPages'
 import { BotEditorPage } from './bots/BotEditorPage'
 import { BotsPage } from './bots/BotsPage'
+import { AdminDictationPage } from './dictations/DictationPage'
+import { AdminDictationsPage } from './dictations/DictationsPage'
 import { LibraryPage } from './quests/LibraryPage'
 import { QuestDetailPage } from './quests/QuestDetailPage'
 import { QuestEditorPage } from './quests/QuestEditorPage'
@@ -29,6 +31,8 @@ export default function AdminApp() {
         <Route path="quetes/bibliotheque" element={<LibraryPage />} />
         <Route path="quetes/:id" element={<QuestDetailPage />} />
         <Route path="quetes/:id/modifier" element={<QuestEditorPage />} />
+        <Route path="dictees" element={<AdminDictationsPage />} />
+        <Route path="dictees/:dictationId" element={<AdminDictationPage />} />
         <Route path="validations" element={<ValidationsPage />} />
         <Route path="bots" element={<BotsPage />} />
         <Route path="bots/nouveau" element={<BotEditorPage />} />
